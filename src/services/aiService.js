@@ -2,7 +2,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import dotenv from 'dotenv';
 import logger from '../utils/logger.js';
 
-dotenv.config();
+dotenv.config({ override: true });
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
@@ -16,10 +16,12 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 export const generateRoadmapAI = async (topic, level = 'Beginner') => {
   // Corrected prioritized model fallback
 const modelsToTry = [
-  'gemini-2.5-flash',           // works, you already tested successfully
-  'gemini-2.5-pro',             // another strong option
-  'gemini-2.0-flash',           // older version, fallback
-  'gemini-2.0-flash-001'        // fallback if others fail
+  'gemini-2.5-flash',
+  'gemini-2.0-flash',
+  'gemini-1.5-flash',
+  'gemini-1.5-flash-8b',
+  'gemini-1.5-pro',
+  'gemini-1.0-pro'
 ];
   
   let lastError = null; 
